@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d77da7">
+<title>Agenda da Cleia</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#fff5fa;color:#633d53;
+}
+#splash{
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;
+ background:radial-gradient(circle,#fff,#f7c9df,#d77da7);
+ transition:opacity .8s,visibility .8s;
+}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-content{animation:entrar 1.2s ease}
+.splash-icon{font-size:65px}
+.splash-title{
+ font-family:Georgia,serif;font-size:34px;
+ color:#8c4169;font-weight:bold;margin-top:15px;
+ text-shadow:1px 2px white;
+}
+.splash-sub{letter-spacing:3px;font-size:11px;margin-top:12px}
+@keyframes entrar{
+ from{opacity:0;transform:translateY(25px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+header{
+ background:linear-gradient(135deg,#d77da7,#9d527b);
+ color:white;padding:23px 17px;border-radius:0 0 25px 25px;
+ box-shadow:0 5px 15px #a65c8233;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:6px 0 0;font-size:13px;color:#ffeaf4}
+main{max-width:650px;margin:auto;padding:15px}
+.card{
+ background:white;border:1px solid #f0d9e5;
+ border-radius:18px;padding:14px;margin-bottom:15px;
+ box-shadow:0 4px 15px #9d527b0d;
+}
+.monthbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.monthbar strong{font-size:19px;text-transform:capitalize}
+button{cursor:pointer;font-family:inherit}
+.nav button{
+ border:0;background:#f8e5ef;color:#934c72;
+ border-radius:10px;padding:9px 13px;font-size:18px;
+}
+.week,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.week div{text-align:center;font-size:10px;font-weight:bold;color:#a77b91;padding:7px 0}
+.day{
+ min-height:58px;border:1px solid #f0e1e9;
+ border-radius:10px;background:white;color:#65445a;
+ padding:5px 2px;font-size:13px;
+}
+.day.has{background:#dff2e5;border-color:#b9dfc6;color:#28633e;font-weight:bold}
+.day.selected{outline:2px solid #c46b98;background:#f8e3ee}
+.day.empty{visibility:hidden}
+.dot{display:block;width:6px;height:6px;border-radius:50%;background:#3b9a5a;margin:5px auto 0}
+.legend{font-size:11px;color:#98788a;margin-top:12px}
+h2{font-size:17px;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.primary{
+ background:#b75d89;color:white;border:0;
+ border-radius:11px;padding:11px 13px;font-weight:bold;
+}
+.empty{text-align:center;padding:20px 5px;color:#aa8b9e;font-size:13px}
+.appointment{
+ border:1px solid #f0dce7;border-left:4px solid #bd6890;
+ border-radius:12px;padding:11px;margin-top:9px;
+ display:flex;gap:9px;align-items:center;
+}
+.ap-time{font-weight:bold;color:#a14e78;min-width:48px}
+.ap-info{flex:1;min-width:0;font-size:13px}
+.ap-info strong{display:block;font-size:14px}
+.ap-actions button{
+ border:1px solid #ead6e1;background:#fff;
+ color:#945576;border-radius:8px;padding:7px;font-size:11px;
+}
+.cancelled{opacity:.65;border-left-color:#c55}
+form label{display:block;font-size:12px;font-weight:bold;margin:12px 0 5px}
+input,textarea,select{
+ width:100%;padding:11px;border:1px solid #e7cfdd;
+ border-radius:10px;font-size:14px;background:white;color:#53364a;
+}
+textarea{min-height:65px}
+.modal{
+ display:none;position:fixed;inset:0;z-index:20;
+ background:#38202f99;align-items:center;justify-content:center;padding:15px;
+}
+.modal.open{display:flex}
+.modal-content{
+ background:white;border-radius:19px;padding:18px;
+ width:100%;max-width:430px;max-height:90vh;overflow:auto;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{background:#f8e5ef;border:0;border-radius:9px;padding:8px 12px;color:#914d70;font-size:19px}
+.form-actions{display:flex;gap:8px;margin-top:15px}
+.form-actions button{flex:1}
+.delete{background:#fff;color:#b34d57;border:1px solid #edcbd0}
+footer{text-align:center;font-size:11px;color:#b394a5;padding:15px}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+ <div class="splash-content">
+  <div class="splash-icon">💅💎</div>
+  <div class="splash-title">Agenda da Cleia</div>
+  <div class="splash-sub">BELEZA • CARINHO • ORGANIZAÇÃO</div>
+  <div style="font-size:22px;margin-top:20px">✨ ♡ ✨</div>
+ </div>
+</div>
+
+<header>
+ <h1>💅 Agenda da Cleia</h1>
+ <p>Seus atendimentos organizados com carinho 💗</p>
+</header>
+
+<main>
+ <section class="card">
+  <div class="monthbar">
+   <strong id="month"></strong>
+   <div class="nav">
+    <button id="prev">‹</button>
+    <button id="next">›</button>
+   </div>
+  </div>
+  <div class="week">
+   <div>DOM</div><div>SEG</div><div>TER</div>
+   <div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div class="legend">🟢 Dia com agendamento &nbsp; ⚪ Dia livre</div>
+ </section>
+
+ <section class="card">
+  <div class="section-head">
+   <div>
+    <h2>Meus atendimentos</h2>
+    <small id="selectedDate"></small>
+   </div>
+   <button class="primary" id="add">＋ Agendar</button>
+  </div>
+  <div id="appointments"></div>
+ </section>
+</main>
+
+<footer>Agenda da Cleia • 💗</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <div class="modal-head">
+   <h2 id="formTitle">Novo atendimento</h2>
+   <button class="close" id="close">×</button>
+  </div>
+  <form id="form">
+   <input type="hidden" id="editId">
+
+   <label>Nome da cliente</label>
+   <input id="client" required maxlength="70" placeholder="Nome da cliente">
+
+   <label>Horário</label>
+   <input id="time" type="time" required>
+
+   <label>Serviço</label>
+   <input id="service" required placeholder="Ex.: Pé e mão">
+
+   <label>Observações</label>
+   <textarea id="notes" placeholder="Detalhes do atendimento"></textarea>
+
+   <label>Situação</label>
+   <select id="status">
+    <option value="ok">Agendado</option>
+    <option value="cancelado">Cancelado</option>
+   </select>
+
+   <div class="form-actions">
+    <button type="button" class="delete" id="delete" style="display:none">Excluir</button>
+    <button type="submit" class="primary">Salvar</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORAGE="agendaCleiaDados";
+let dados=[];
+try{dados=JSON.parse(localStorage.getItem(STORAGE)||"[]")}catch(e){dados=[]}
+
+let visual=new Date();
+visual.setDate(1);
+let selecionado=new Date();
+selecionado.setHours(12,0,0,0);
+
+const pad=n=>String(n).padStart(2,"0");
+const chave=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const converter=s=>{
+ const [y,m,d]=s.split("-").map(Number);
+ return new Date(y,m-1,d,12);
+};
+const salvar=()=>localStorage.setItem(STORAGE,JSON.stringify(dados));
+const lista=k=>dados.filter(a=>a.date===k);
+
+function desenhar(){
+ $("month").textContent=visual.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ const primeiro=new Date(visual.getFullYear(),visual.getMonth(),1).getDay();
+ const total=new Date(visual.getFullYear(),visual.getMonth()+1,0).getDate();
+ const selecionadoKey=chave(selecionado);
+ let html="";
+
+ for(let i=0;i<primeiro;i++)html+='<button class="day empty"></button>';
+
+ for(let n=1;n<=total;n++){
+  const d=new Date(visual.getFullYear(),visual.getMonth(),n,12);
+  const k=chave(d);
+  const ocupado=lista(k).some(a=>a.status!=="cancelado");
+  html+=`<button class="day ${ocupado?"has":""} ${k===selecionadoKey?"selected":""}" data-day="${k}">
+   ${n}${ocupado?'<span class="dot"></span>':""}
+  </button>`;
+ }
+ $("calendar").innerHTML=html;
+
+ document.querySelectorAll("[data-day]").forEach(b=>{
+  b.onclick=()=>{selecionado=converter(b.dataset.day);desenhar()};
+ });
+
+ $("selectedDate").textContent=selecionado.toLocaleDateString("pt-BR",{
+  weekday:"long",day:"2-digit",month:"long",year:"numeric"
+ });
+
+ const atendimentos=lista(selecionadoKey).sort((a,b)=>a.time.localeCompare(b.time));
+
+ if(!atendimentos.length){
+  $("appointments").innerHTML='<div class="empty">Nenhum atendimento marcado neste dia.<br>Toque em Agendar para começar 💗</div>';
+ }else{
+  $("appointments").innerHTML=atendimentos.map(a=>`
+   <div class="appointment ${a.status==="cancelado"?"cancelled":""}">
+    <div class="ap-time">${esc(a.time)}</div>
+    <div class="ap-info">
+     <strong>${esc(a.client)}</strong>
+     ${esc(a.service)}
+     ${a.status==="cancelado"?"<br><small>Cancelado</small>":""}
+     ${a.notes?"<br><small>"+esc(a.notes)+"</small>":""}
+    </div>
+    <div class="ap-actions"><button data-edit="${a.id}">Editar</button></div>
+   </div>`).join("");
+
+  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editar(b.dataset.edit));
+ }
+}
+
+function esc(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function abrir(){
+ $("form").reset();
+ $("editId").value="";
+ $("formTitle").textContent="Novo atendimento";
+ $("delete").style.display="none";
+ $("modal").classList.add("open");
+}
+
+function editar(id){
+ const a=dados.find(x=>x.id===id);
+ if(!a)return;
+ $("editId").value=a.id;
+ $("client").value=a.client;
+ $("time").value=a.time;
+ $("service").value=a.service;
+ $("notes").value=a.notes||"";
+ $("status").value=a.status||"ok";
+ $("formTitle").textContent="Editar atendimento";
+ $("delete").style.display="block";
+ $("modal").classList.add("open");
+}
+
+$("form").onsubmit=e=>{
+ e.preventDefault();
+ const id=$("editId").value;
+ const novo={
+  id:id||String(Date.now()),
+  date:chave(selecionado),
+  client:$("client").value.trim(),
+  time:$("time").value,
+  service:$("service").value.trim(),
+  notes:$("notes").value.trim(),
+  status:$("status").value
+ };
+ if(id){
+  const i=dados.findIndex(x=>x.id===id);
+  if(i>=0)dados[i]=novo;
+ }else dados.push(novo);
+
+ salvar();
+ $("modal").classList.remove("open");
+ desenhar();
+};
+
+$("delete").onclick=()=>{
+ const id=$("editId").value;
+ if(confirm("Deseja excluir este atendimento?")){
+  dados=dados.filter(a=>a.id!==id);
+  salvar();
+  $("modal").classList.remove("open");
+  desenhar();
+ }
+};
+
+$("add").onclick=abrir;
+$("close").onclick=()=>$("modal").classList.remove("open");
+$("prev").onclick=()=>{visual.setMonth(visual.getMonth()-1);desenhar()};
+$("next").onclick=()=>{visual.setMonth(visual.getMonth()+1);desenhar()};
+
+window.addEventListener("load",()=>{
+ setTimeout(()=>$("splash").classList.add("hide"),1900);
+});
+
+desenhar();
+</script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Agenda pronta para uso offline!"))
+      .catch((erro) => console.log("Erro:", erro));
+  });
+}
+<script>  
+
+</body>
+</html>
