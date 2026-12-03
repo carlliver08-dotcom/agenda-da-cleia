@@ -3,8 +3,17 @@
   "name": "Agenda da Cleia",
   "short_name": "Agenda Cleia",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fce4ec",
   "theme_color": "#d88ca8",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icone.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
